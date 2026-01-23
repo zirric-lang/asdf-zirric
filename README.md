@@ -25,8 +25,6 @@
 Plugin:
 
 ```shell
-asdf plugin add zirric
-# or
 asdf plugin add zirric https://code.knabel.dev/zirric-lang/asdf-zirric.git
 ```
 
