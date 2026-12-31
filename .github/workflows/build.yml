@@ -1,13 +1,10 @@
 name: Build
 
 on:
-  # push:
-  #   branches:
-  #     - main
-  # pull_request:
-  workflow_dispatch:
-    # Currently does not work on Forgejo
-    # See https://github.com/asdf-vm/actions/issues/601
+  push:
+    branches:
+      - main
+  pull_request:
 
 jobs:
   plugin_test:

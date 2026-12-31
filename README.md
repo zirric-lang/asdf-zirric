@@ -1,6 +1,6 @@
 <div align="center">
 
-# asdf-zirric [![Build](https://code.knabel.dev/api/v1/repos/zirric-lang/asdf-zirric/actions/workflows/build.yml/badge?branch=main)](https://code.knabel.dev/zirric-lang/asdf-zirric/actions?workflow=build.yml) [![Lint](https://code.knabel.dev/api/v1/repos/zirric-lang/asdf-zirric/actions/workflows/lint.yml/badge?branch=main)](https://code.knabel.dev/zirric-lang/asdf-zirric/actions?workflow=lint.yml)
+# asdf-zirric [![Build](https://github.com/zirric-lang/asdf-zirric/actions/workflows/build.yml/badge.svg)](https://github.com/zirric-lang/asdf-zirric/actions/workflows/build.yml) [![Lint](https://github.com/zirric-lang/asdf-zirric/actions/workflows/lint.yml/badge.svg)](https://github.com/zirric-lang/asdf-zirric/actions/workflows/lint.yml)
 
 [zirric](https://zirric.knabel.dev) plugin for the [asdf version manager](https://asdf-vm.com).
 
@@ -25,7 +25,7 @@
 Plugin:
 
 ```shell
-asdf plugin add zirric https://code.knabel.dev/zirric-lang/asdf-zirric.git
+asdf plugin add zirric https://github.com/zirric-lang/asdf-zirric.git
 ```
 
 zirric:
@@ -51,8 +51,8 @@ install & manage versions.
 
 Contributions of any kind welcome! See the [contributing guide](contributing.md).
 
-[Thanks goes to these contributors](https://code.knabel.dev/zirric-lang/asdf-zirric/activity)!
+[Thanks goes to these contributors](https://github.com/zirric-lang/asdf-zirric/graphs/contributors)!
 
 # License
 
-See [LICENSE](LICENSE) © [Valentin Knabel](https://code.knabel.dev/vknabel)
+See [LICENSE](LICENSE) © [Valentin Knabel](https://github.com/vknabel)

@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-GH_REPO="https://code.knabel.dev/zirric-lang/zirric"
+GH_REPO="https://github.com/zirric-lang/zirric"
 TOOL_NAME="zirric"
 TOOL_TEST="zirric --help"
 
@@ -13,9 +13,9 @@ fail() {
 
 curl_opts=(-fsSL)
 
-# NOTE: If your Forgejo instance requires auth for downloads, adjust this header.
-if [ -n "${FORGEJO_API_TOKEN:-}" ]; then
-	curl_opts=("${curl_opts[@]}" -H "Authorization: token $FORGEJO_API_TOKEN")
+# Optional: set GITHUB_API_TOKEN to avoid GitHub rate limits.
+if [ -n "${GITHUB_API_TOKEN:-}" ]; then
+	curl_opts=("${curl_opts[@]}" -H "Authorization: token $GITHUB_API_TOKEN")
 fi
 
 sort_versions() {
@@ -52,7 +52,7 @@ download_release() {
 	case $(uname -m) in
 	  i686)   architecture="x86_64" ;;
 	  x86_64) architecture="x86_64" ;;
-	  arm)    dpkg --print-architecture | grep -q "arm64" && architecture="arm64" || architecture="arm" ;;
+	  arm64 | aarch64) architecture="arm64" ;;
 	  *)      architecture="x86_64" ;;
 	esac
 
@@ -73,7 +73,7 @@ install_version() {
 
 	(
 		mkdir -p "$install_path"
-		cp -r "$ASDF_DOWNLOAD_PATH"/* "$install_path"
+		cp -R "$ASDF_DOWNLOAD_PATH"/* "$install_path"
 
 		# TODO: Assert zirric executable exists.
 		local tool_cmd
