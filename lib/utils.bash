@@ -41,19 +41,19 @@ download_release() {
 
 	ostype=""
 	case "$OSTYPE" in
-	  darwin*)  ostype="Darwin" ;;
-	  linux*)   ostype="Linux" ;;
-	  msys*)    ostype="Windows" ;;
-	  cygwin*)  ostype="Window" ;;
-	  *)        ostype="Linux" ;; #probably linux
+	darwin*) ostype="Darwin" ;;
+	linux*) ostype="Linux" ;;
+	msys*) ostype="Windows" ;;
+	cygwin*) ostype="Window" ;;
+	*) ostype="Linux" ;; #probably linux
 	esac
 
 	architecture=""
 	case $(uname -m) in
-	  i686)   architecture="x86_64" ;;
-	  x86_64) architecture="x86_64" ;;
-	  arm64 | aarch64) architecture="arm64" ;;
-	  *)      architecture="x86_64" ;;
+	i686) architecture="x86_64" ;;
+	x86_64) architecture="x86_64" ;;
+	arm64 | aarch64) architecture="arm64" ;;
+	*) architecture="x86_64" ;;
 	esac
 
 	url="$GH_REPO/releases/download/v${version}/${TOOL_NAME}_${ostype}_${architecture}.tar.gz"
